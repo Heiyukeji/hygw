@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>海外成品号 2FA 码登录教程</title>
+<meta name="description" content="海外成品号 2FA 码登录教程：视频演示 2FA 二次验证码的获取与登录全流程。">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:#0b0b0f;color:#e8e8ec;
+    font-family:-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
+    line-height:1.7;padding-bottom:60px;
+  }
+  .container{max-width:860px;margin:0 auto;padding:0 20px}
+
+  .hero{text-align:center;padding:64px 0 34px}
+  .hero .tg{
+    display:inline-block;font-size:12px;padding:4px 13px;border-radius:999px;
+    color:#7ee787;border:1px solid rgba(126,231,135,.45);
+    background:rgba(126,231,135,.08);margin-bottom:18px;
+  }
+  .hero h1{font-size:32px;font-weight:700;margin-bottom:14px;line-height:1.35}
+  .hero p{color:#9a9aa5;font-size:15px;margin-bottom:26px}
+  .btn-group{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:11px 26px;border-radius:8px;text-decoration:none;
+    font-size:14px;font-weight:500;transition:all .2s;cursor:pointer;border:none;
+  }
+  .btn-primary{background:#fff;color:#0b0b0f}
+  .btn-primary:hover{background:#e0e0e0}
+  .btn-ghost{background:transparent;color:#e8e8ec;border:1px solid #333}
+  .btn-ghost:hover{border-color:#666}
+
+  .video-card{
+    background:#16161c;border:1px solid #23232c;border-radius:14px;
+    padding:16px;margin-bottom:18px;
+  }
+  video{width:100%;border-radius:10px;background:#000;display:block}
+  .video-title{font-size:16px;font-weight:600;margin:0 0 12px 2px;display:flex;align-items:center;gap:9px}
+  .video-title i{
+    width:4px;height:17px;border-radius:2px;background:#7ee787;
+    box-shadow:0 0 12px rgba(126,231,135,.8);display:inline-block;
+  }
+  .tip{
+    margin:14px 2px 0;font-size:12.5px;color:#6f7280;line-height:1.8;
+  }
+  .tip code{color:#7ee787;font-family:Consolas,Monaco,monospace}
+
+  .section{margin-top:36px}
+  .section h2{font-size:21px;margin-bottom:10px}
+  .section .desc{color:#9a9aa5;font-size:14px;margin-bottom:18px}
+  .card{
+    background:#16161c;border:1px solid #23232c;border-radius:12px;
+    padding:20px 22px;margin-bottom:14px;
+  }
+  .step{display:flex;gap:14px;align-items:flex-start}
+  .step .num{
+    flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    background:rgba(126,231,135,.12);border:1px solid rgba(126,231,135,.4);
+    color:#7ee787;font-size:13px;font-weight:700;
+  }
+  .step .txt b{display:block;font-size:15px;margin-bottom:4px}
+  .step .txt span{font-size:13.5px;color:#9a9aa5}
+
+  .back{text-align:center;margin-top:44px}
+  .back a{color:#6ea8ff;text-decoration:none;font-size:14px}
+  .back a:hover{text-decoration:underline}
+
+  @media (max-width:600px){
+    .hero h1{font-size:24px}
+    .section h2{font-size:18px}
+    .video-card{padding:12px}
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="hero">
+    <span class="tg">视频教程</span>
+    <h1>海外成品号 2FA 码登录教程</h1>
+    <p>从获取 2FA 二次验证码到成功登录，跟着视频一步做完。</p>
+    <div class="btn-group">
+      <a class="btn btn-primary" href="#video">▶ 立即观看</a>
+      <a class="btn btn-ghost" href="../video.html">← 返回视频教程</a>
+    </div>
+  </div>
+
+  <!-- 视频播放 -->
+  <div class="video-card" id="video">
+    <h3 class="video-title"><i></i>①：2FA 码登录完整演示</h3>
+    <video id="vd" controls playsinline webkit-playsinline preload="metadata"
+           poster="../assets/img/v-cover-1.jpg">
+      <source src="../assets/video/2favideo.mp4" type="video/mp4">
+      您的浏览器不支持视频播放，请更换 Chrome / Edge 浏览器或刷新重试。
+    </video>
+    <p class="tip">
+      若视频一直无法播放，请确认视频文件已上传到 <code>assets/video/2favideo.mp4</code>
+      （与本页面同一站点根目录），文件名区分大小写。
+    </p>
+  </div>
+
+  <!-- 图文步骤 -->
+  <div class="section">
+    <h2>操作步骤</h2>
+    <p class="desc">视频看得快，这里再列一遍要点，方便对照。</p>
+
+    <div class="card">
+      <div class="step">
+        <span class="num">1</span>
+        <span class="txt"><b>拿到账号与 2FA 密钥</b>
+          <span>成品号下单后，会同时给出账号密码和一段 2FA 密钥（或二维码链接），两样都要保存好。</span></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step">
+        <span class="num">2</span>
+        <span class="txt"><b>把密钥导入验证器</b>
+          <span>用 Google Authenticator、Microsoft Authenticator 或 1Password 等任意 TOTP 工具，手动添加密钥或扫码导入。</span></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step">
+        <span class="num">3</span>
+        <span class="txt"><b>输入 6 位动态码登录</b>
+          <span>打开对应网站输入账号密码，要求 2FA 时填入验证器里当前显示的 6 位数字，30 秒刷新一次，过期就等下一个。</span></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="step">
+        <span class="num">4</span>
+        <span class="txt"><b>备份恢复码</b>
+          <span>首次登录成功后，把网站给出的恢复码（Recovery Code）另行保存，换手机时用它找回，避免账号丢失。</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="back"><a href="../index.html">← 返回首页</a></div>
+
+</div>
+
+<script>
+/* 目录跳转锚点平滑滚动 */
+document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+  a.addEventListener('click', function (e) {
+    var el = document.querySelector(a.getAttribute('href'));
+    if (!el) return;
+    e.preventDefault();
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+/* 视频加载失败时给出明显提示 */
+var vd = document.getElementById('vd');
+vd.addEventListener('error', function () {
+  var tip = vd.parentNode.querySelector('.tip');
+  if (tip) tip.style.color = '#ff8f8f';
+}, true);
+</script>
+
+</body>
+</html>
