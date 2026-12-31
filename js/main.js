@@ -130,7 +130,7 @@ const LINKS = [
 ];
 
 const NEWS = [
-  { t: "云服务器选购指南", ago: "6 天前", free: 1, c: "56,189,248" },
+  { t: "海外成品号2fa码登录教程", ago: "6 天前", free: 1, c: "56,189,248", u: "docs/2fa.html" },
   { t: "AI 绘画从零入门", ago: "8 天前", free: 1, c: "157,124,255" },
   { t: "个人博客搭建全流程", ago: "2026/9/2", free: 1, c: "52,211,153" },
   { t: "笔记软件横评", ago: "2026/7/1", free: 0, c: "251,166,72" },
@@ -139,7 +139,7 @@ const NEWS = [
 
 const newsList = $("#newsList");
 if (newsList) newsList.innerHTML = NEWS.map(v => `
-  <a class="row" href="#">
+  <a class="row" href="${esc(v.u || "#")}"${v.u ? ' target="_blank" rel="noopener"' : ""}>
     <span class="nw-th" style="--c:${v.c}"></span>
     <span class="nm"><b>${esc(v.t)}</b><i>${esc(v.ago)} · ${v.free ? "免费" : "会员"}</i></span>
   </a>`).join("");
