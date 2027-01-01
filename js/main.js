@@ -130,8 +130,8 @@ const LINKS = [
 ];
 
 const NEWS = [
-  { t: "海外成品号2fa码登录教程", ago: "6 天前", free: 1, c: "56,189,248", u: "docs/2fa.html" },
-  { t: "AI 绘画从零入门", ago: "8 天前", free: 1, c: "157,124,255" },
+  { t: "海外成品号2fa码登录教程", ago: "hy88.de", free: 1, c: "56,189,248", u: "docs/2fa.html" },
+  { t: "telegram成品号登录教程", ago: "hy88.de", free: 1, c: "157,124,255", u: "docs/telegram.html" },
   { t: "个人博客搭建全流程", ago: "2026/9/2", free: 1, c: "52,211,153" },
   { t: "笔记软件横评", ago: "2026/7/1", free: 0, c: "251,166,72" },
   { t: "短视频剪辑速成", ago: "2026/6/22", free: 1, c: "244,114,182" },
