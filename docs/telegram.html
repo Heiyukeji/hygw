@@ -72,50 +72,40 @@
   }
   .step .txt .go:hover{background:#1d4ed8}
 
-  /* ═══ 接码工具（嵌在步骤 2 里） ═══ */
-  .tool-card{border-color:rgba(126,231,135,.3);background:linear-gradient(160deg,#152018,#16161c 55%)}
-  .tool-wrap{margin-top:16px;padding-top:16px;border-top:1px solid rgba(126,231,135,.16)}
-  .tl{display:block;font-size:13px;color:#9a9aa5;margin-bottom:9px}
-  .tin{display:flex;gap:10px}
-  .tin input{
-    flex:1;min-width:0;height:44px;border-radius:10px;border:1px solid #2c2c38;
-    background:#0d0d13;color:#e8e8ec;padding:0 14px;font:inherit;font-size:14px;outline:none;
-    font-family:Consolas,Monaco,monospace;letter-spacing:.5px;transition:border-color .2s,box-shadow .2s;
+  /* ═══ 操作步骤里的列表、号码和链接 ═══ */
+  .step .txt code{
+    color:#7ee787;font-family:Consolas,Monaco,monospace;
+    background:rgba(126,231,135,.08);border:1px solid rgba(126,231,135,.16);
+    border-radius:6px;padding:2px 7px;word-break:break-all;
   }
-  .tin input::placeholder{color:#4d4f5c;letter-spacing:0}
-  .tin input:focus{border-color:rgba(126,231,135,.65);box-shadow:0 0 0 3px rgba(126,231,135,.12)}
-  .btn-clr{
-    flex:none;height:44px;padding:0 18px;border-radius:10px;border:1px solid #2c2c38;
-    background:transparent;color:#9a9aa5;font:inherit;font-size:13.5px;cursor:pointer;transition:all .2s;
+  .step .txt .sub-list{
+    list-style:none;margin:11px 0 0;padding:0;
   }
-  .btn-clr:hover{color:#fff;border-color:#4a4a5a}
-
-  .tmsg{font-size:12.5px;color:#6f7280;margin-top:10px;min-height:20px;transition:color .2s}
-  .tmsg.err{color:#ff8f8f}
-  .tmsg.ok{color:#7ee787}
-
-  .tcode{
-    margin-top:8px;padding:18px 20px;border-radius:12px;background:#0d0d13;
-    border:1px solid #23232c;display:flex;align-items:center;gap:18px;flex-wrap:wrap;
+  .step .txt .sub-list > li{
+    position:relative;margin:9px 0;padding-left:30px;color:#9a9aa5;
+    font-size:13.5px;line-height:1.75;
   }
-  .tcode-num{
-    flex:1;min-width:0;font-family:Consolas,Monaco,monospace;font-size:38px;font-weight:700;
-    letter-spacing:6px;color:#7ee787;line-height:1.15;transition:opacity .18s;
+  .step .txt .sub-list > li::before{
+    content:attr(data-mark);
+    position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:7px;
+    display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;
+    color:#7ee787;background:rgba(126,231,135,.1);border:1px solid rgba(126,231,135,.26);
   }
-  .tcode-num.idle{color:#3a3d47;letter-spacing:4px;font-size:30px}
-  .tcode-num.flash{opacity:.25}
-  .btn-copy2{
-    flex:none;height:40px;padding:0 20px;border-radius:9px;border:none;
-    background:#2563eb;color:#fff;font:inherit;font-size:13.5px;font-weight:500;
-    cursor:pointer;transition:background .2s;
+  .info-box{
+    margin-top:12px;padding:13px 15px;border-radius:10px;
+    background:#0d0d13;border:1px solid #23232c;
   }
-  .btn-copy2:hover{background:#1d4ed8}
-  .btn-copy2.done{background:#16a34a}
-
-  .tbar{height:4px;border-radius:4px;background:#22222c;overflow:hidden;margin-top:14px}
-  .tbar i{display:block;height:100%;width:100%;border-radius:4px;background:#7ee787;transition:width .25s linear,background .3s}
-  .tbar i.warn{background:#fbbf24}
-  .tleft{font-size:12px;color:#6f7280;margin-top:8px;text-align:right;font-variant-numeric:tabular-nums}
+  .info-box .info-line{font-size:13.5px;color:#c7c9d3;margin:4px 0}
+  .info-box .url-link{
+    display:block;margin-top:8px;color:#6ea8ff;font-size:13px;line-height:1.7;
+    word-break:break-all;text-decoration:none;
+  }
+  .info-box .url-link:hover{text-decoration:underline}
+  .step-note{
+    margin-top:11px;padding:10px 13px;border-left:3px solid rgba(126,231,135,.55);
+    border-radius:0 8px 8px 0;background:rgba(126,231,135,.07);
+    color:#b8bbc7;font-size:13px;
+  }
 
   .back{text-align:center;margin-top:44px}
   .back a{color:#6ea8ff;text-decoration:none;font-size:14px}
@@ -126,9 +116,9 @@
     .section h2{font-size:18px}
     .video-card{padding:12px}
     .card{padding:17px 16px}
-    .tcode-num{font-size:30px;letter-spacing:4px}
-    .tcode{padding:15px 14px;gap:12px}
-    .btn-copy2{width:100%}
+    .step{gap:11px}
+    .step .txt .sub-list > li{padding-left:27px}
+    .info-box{padding:12px}
   }
 </style>
 </head>
@@ -139,9 +129,9 @@
   <div class="hero">
     <span class="tg">视频教程</span>
     <h1>telegram成品号登录教程</h1>
-    <p>密钥粘进下面的工具，立刻出验证码，不用装 App、不用翻墙。</p>
+    <p>购买账号、号码登录、资料修改与邮箱提示处理，按下面步骤操作。</p>
     <div class="btn-group">
-      <a class="btn btn-primary" href="#tool">▶ 直接接码</a>
+      <a class="btn btn-primary" href="#steps">查看操作步骤</a>
       <a class="btn btn-ghost" href="#video">看视频教程</a>
       <a class="btn btn-ghost" href="../video.html">← 返回视频教程</a>
     </div>
@@ -150,7 +140,7 @@
   <!-- 视频播放 -->
   <div class="section" id="video">
     <h2>视频演示</h2>
-    <p class="desc">从拿到密钥到成功登录，跟着看一遍就会。</p>
+    <p class="desc">视频演示登录与验证流程，具体操作以下方步骤为准。</p>
     <div class="video-card">
       <h3 class="video-title"><i></i>①：2FA 码登录完整演示</h3>
       <video id="vd" controls playsinline webkit-playsinline preload="metadata"
@@ -166,55 +156,59 @@
   </div>
 
   <!-- 图文步骤 -->
-  <div class="section">
+  <div class="section" id="steps">
     <h2>操作步骤</h2>
-    <p class="desc">视频看得快，这里再列一遍要点，方便对照。</p>
+    <p class="desc">按照下面四步操作；链接较长时请完整复制，避免漏掉后半段。</p>
 
     <div class="card">
       <div class="step">
         <span class="num">1</span>
-        <span class="txt"><b>拿到账号与 2FA 密钥</b>
-          <span>成品号下单后，会同时给出账号密码和一段 2FA 密钥（或二维码链接），两样都要保存好。</span></span>
+        <div class="txt">
+          <b>购买账号</b>
+          <span>格式：国家区号 + 号码 + 接码网址。</span>
+          <div class="info-box">
+            <div class="info-line">测试：<code>+91&nbsp;&nbsp;9918751983</code></div>
+            <a class="url-link" href="https://tgapi.uk/b0348eaf-f1a8-4258-b016-0bc73a8b784a/GetHTML?proxy_id=yindu" target="_blank" rel="noopener noreferrer">https://tgapi.uk/b0348eaf-f1a8-4258-b016-0bc73a8b784a/GetHTML?proxy_id=yindu</a>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div class="card tool-card" id="tool">
+    <div class="card">
       <div class="step">
         <span class="num">2</span>
-        <span class="txt"><b>把密钥粘进下面的接码工具</b>
-          <span>复制那段密钥（或整条 otpauth:// 链接）粘贴到下面输入框，会立刻算出 6 位验证码，每 30 秒自动换新。全部在本机浏览器计算，密钥不会上传到任何服务器。</span></span>
-      </div>
-
-      <div class="tool-wrap">
-        <label class="tl" for="secret">2FA 密钥（Base32）或 otpauth:// 链接</label>
-        <div class="tin">
-          <input id="secret" type="text" placeholder="粘贴密钥，例如 JBSWY3DPEHPK3PXP" autocomplete="off" autocapitalize="characters" spellcheck="false">
-          <button class="btn-clr" id="clr" type="button">清空</button>
+        <div class="txt">
+          <b>登录方法</b>
+          <span>使用号码登录。需要验证码时，把接码网址从 <code>http</code> 开始完整复制，用浏览器打开，查看验证码和密码。</span>
         </div>
-        <p class="tmsg" id="msg">也支持直接粘贴 otpauth:// 开头的完整链接，会自动取出里面的密钥。</p>
-
-        <div class="tcode">
-          <div class="tcode-num idle" id="code">— — — — — —</div>
-          <button class="btn-copy2" id="copy" type="button" disabled>复制验证码</button>
-        </div>
-        <div class="tbar"><i id="bar" style="width:100%"></i></div>
-        <div class="tleft"><span id="left">--</span> 秒后自动刷新</div>
       </div>
     </div>
 
     <div class="card">
       <div class="step">
         <span class="num">3</span>
-        <span class="txt"><b>输入 6 位验证码登录</b>
-          <span>在网站登录页输入账号密码，要求 2FA 时点工具上的「复制验证码」粘贴进去。验证码 30 秒一变，过期就等它刷新后再填。</span></span>
+        <div class="txt">
+          <b>资料修改</b>
+          <ol class="sub-list">
+            <li data-mark="①">右下角「设置 - 隐私」里修改两步验证密码和登录邮箱。</li>
+            <li data-mark="②">右下角「设置 - 设备」里，24 小时后剔除多余设备，不然容易掉号。</li>
+            <li data-mark="③">加入搜索群搜资源，解除 18+ 限制。</li>
+          </ol>
+        </div>
       </div>
     </div>
 
     <div class="card">
       <div class="step">
         <span class="num">4</span>
-        <span class="txt"><b>备份恢复码</b>
-          <span>首次登录成功后，把网站给出的恢复码（Recovery Code）另行保存，换手机时用它找回，避免账号丢失。</span></span>
+        <div class="txt">
+          <b>登录 Telegram 提示输入邮箱的解决办法</b>
+          <ol class="sub-list">
+            <li data-mark="①">苹果手机：下载 Swiftgram 登录；登录成功后重新下载 Telegram，就不需要输入邮箱了。如果还需要，就等 24 小时后再试。</li>
+            <li data-mark="②">安卓手机：下载旧版本 Telegram 登录；登录成功后再安装新版本覆盖即可。</li>
+          </ol>
+          <div class="step-note">下载迅雷，打开搜索「<b>黑彧wj251995</b>」，里面新旧版本都有。</div>
+        </div>
       </div>
     </div>
   </div>
@@ -225,212 +219,7 @@
 
 <script>
 (function () {
-  /* ═══ TOTP 生成（纯本地，无外部依赖；不依赖 https，file:// 打开也能用） ═══ */
-  var B32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
-
-  function b32decode(s) {
-    s = String(s).toUpperCase().replace(/[\s\-_]/g, "").replace(/[^A-Z2-7]/g, "");
-    var bits = 0, val = 0, out = [];
-    for (var i = 0; i < s.length; i++) {
-      var idx = B32.indexOf(s.charAt(i));
-      if (idx < 0) continue;
-      val = (val << 5) | idx;
-      bits += 5;
-      if (bits >= 8) { out.push((val >>> (bits - 8)) & 0xff); bits -= 8; }
-    }
-    return new Uint8Array(out);
-  }
-
-  function rotl(x, n) { return ((x << n) | (x >>> (32 - n))) >>> 0; }
-
-  function sha1(bytes) {
-    var ml = bytes.length * 8;
-    var total = (((bytes.length + 8) >>> 6) + 1) << 6;
-    var buf = new Uint8Array(total);
-    buf.set(bytes);
-    buf[bytes.length] = 0x80;
-    var dv = new DataView(buf.buffer);
-    dv.setUint32(total - 8, Math.floor(ml / 4294967296), false);
-    dv.setUint32(total - 4, ml >>> 0, false);
-
-    var h0 = 0x67452301, h1 = 0xEFCDAB89, h2 = 0x98BADCFE, h3 = 0x10325476, h4 = 0xC3D2E1F0;
-    var w = new Uint32Array(80);
-    for (var i = 0; i < total; i += 64) {
-      for (var j = 0; j < 16; j++) w[j] = dv.getUint32(i + j * 4, false);
-      for (j = 16; j < 80; j++) w[j] = rotl(w[j - 3] ^ w[j - 8] ^ w[j - 14] ^ w[j - 16], 1);
-      var a = h0, b = h1, c = h2, d = h3, e = h4;
-      for (j = 0; j < 80; j++) {
-        var f, k;
-        if (j < 20) { f = (b & c) | ((~b) & d); k = 0x5A827999; }
-        else if (j < 40) { f = b ^ c ^ d; k = 0x6ED9EBA1; }
-        else if (j < 60) { f = (b & c) | (b & d) | (c & d); k = 0x8F1BBCDC; }
-        else { f = b ^ c ^ d; k = 0xCA62C1D6; }
-        var t = (rotl(a, 5) + (f >>> 0) + e + k + w[j]) >>> 0;
-        e = d; d = c; c = rotl(b, 30); b = a; a = t;
-      }
-      h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0;
-      h3 = (h3 + d) >>> 0; h4 = (h4 + e) >>> 0;
-    }
-    var out = new Uint8Array(20), odv = new DataView(out.buffer);
-    odv.setUint32(0, h0, false); odv.setUint32(4, h1, false); odv.setUint32(8, h2, false);
-    odv.setUint32(12, h3, false); odv.setUint32(16, h4, false);
-    return out;
-  }
-
-  function hmacSha1(key, msg) {
-    if (key.length > 64) key = sha1(key);
-    var k = new Uint8Array(64); k.set(key);
-    var o = new Uint8Array(64), n = new Uint8Array(64);
-    for (var i = 0; i < 64; i++) { o[i] = k[i] ^ 0x5c; n[i] = k[i] ^ 0x36; }
-    var inner = new Uint8Array(64 + msg.length);
-    inner.set(n); inner.set(msg, 64);
-    var ih = sha1(inner);
-    var outer = new Uint8Array(64 + 20);
-    outer.set(o); outer.set(ih, 64);
-    return sha1(outer);
-  }
-
-  function totp(keyBytes, period, digits, nowMs) {
-    var counter = Math.floor(nowMs / 1000 / period);
-    var buf = new Uint8Array(8), dv = new DataView(buf.buffer);
-    dv.setUint32(0, Math.floor(counter / 4294967296), false);
-    dv.setUint32(4, counter >>> 0, false);
-    var h = hmacSha1(keyBytes, buf);
-    var off = h[19] & 0x0f;
-    var bin = (((h[off] & 0x7f) << 24) | (h[off + 1] << 16) | (h[off + 2] << 8) | h[off + 3]) >>> 0;
-    var code = String(bin % Math.pow(10, digits));
-    while (code.length < digits) code = "0" + code;
-    return code;
-  }
-
-  /* ═══ 页面交互 ═══ */
-  var $in = document.getElementById("secret");
-  var $code = document.getElementById("code");
-  var $msg = document.getElementById("msg");
-  var $bar = document.getElementById("bar");
-  var $left = document.getElementById("left");
-  var $copy = document.getElementById("copy");
-  var $clr = document.getElementById("clr");
-
-  var DEFAULT_MSG = "也支持直接粘贴 otpauth:// 开头的完整链接，会自动取出里面的密钥。";
-  var key = null, digits = 6, period = 30, lastCode = "";
-
-  function parseInput(raw) {
-    raw = String(raw || "").trim();
-    if (!raw) return { empty: true };
-    var digitsOut = 6, periodOut = 30, secret = raw;
-    if (/^otpauth:\/\//i.test(raw)) {
-      var q = raw.split("?")[1] || "";
-      var params = {};
-      q.split("&").forEach(function (kv) {
-        var p = kv.split("=");
-        if (p[0]) params[decodeURIComponent(p[0]).toLowerCase()] = decodeURIComponent(p[1] || "");
-      });
-      secret = params.secret || "";
-      if (params.digits && +params.digits >= 6) digitsOut = +params.digits;
-      if (params.period && +params.period > 0) periodOut = +params.period;
-    }
-    secret = secret.replace(/[\s\-_]/g, "");
-    if (!secret) return { error: "这个链接里没有找到 secret 参数，请复制完整密钥。" };
-    if (!/^[A-Za-z2-7]+=*$/.test(secret)) {
-      return { error: "密钥格式不对：只能是 A-Z 和 2-7 这些字符，请检查是否复制完整。" };
-    }
-    var bytes = b32decode(secret);
-    if (!bytes.length) return { error: "密钥解析失败，请检查是否复制完整。" };
-    return { bytes: bytes, digits: digitsOut, period: periodOut };
-  }
-
-  function setMsg(text, cls) {
-    $msg.textContent = text;
-    $msg.className = "tmsg" + (cls ? " " + cls : "");
-  }
-
-  function render() {
-    var r = parseInput($in.value);
-
-    if (r.empty) {
-      key = null; lastCode = "";
-      $code.textContent = "— — — — — —";
-      $code.className = "tcode-num idle";
-      $copy.disabled = true;
-      $bar.style.width = "100%";
-      $bar.className = "";
-      $left.textContent = "--";
-      setMsg(DEFAULT_MSG, "");
-      return;
-    }
-    if (r.error) {
-      key = null; lastCode = "";
-      $code.textContent = "— — — — — —";
-      $code.className = "tcode-num idle";
-      $copy.disabled = true;
-      $bar.style.width = "0%";
-      $bar.className = "";
-      $left.textContent = "--";
-      setMsg(r.error, "err");
-      return;
-    }
-
-    key = r.bytes; digits = r.digits; period = r.period;
-
-    var now = Date.now();
-    var sec = Math.floor(now / 1000);
-    var left = period - (sec % period);
-    var code = totp(key, period, digits, now);
-
-    if (code !== lastCode) {
-      lastCode = code;
-      $code.classList.add("flash");
-      setTimeout(function () { $code.classList.remove("flash"); }, 140);
-    }
-    /* 6 位按 3+3 分组，8 位按 4+4，更好读 */
-    var half = Math.ceil(code.length / 2);
-    $code.textContent = code.slice(0, half) + " " + code.slice(half);
-    $code.className = "tcode-num";
-    $copy.disabled = false;
-    setMsg("验证码已生成，直接复制去登录即可。30 秒后自动换新。", "ok");
-
-    var pct = (left / period) * 100;
-    $bar.style.width = pct.toFixed(1) + "%";
-    $bar.className = left <= 5 ? "warn" : "";
-    $left.textContent = left;
-  }
-
-  $in.addEventListener("input", render);
-  $in.addEventListener("paste", function () { setTimeout(render, 0); });
-  $clr.addEventListener("click", function () {
-    $in.value = ""; render(); $in.focus();
-  });
-
-  $copy.addEventListener("click", function () {
-    if (!lastCode) return;
-    var done = function () {
-      $copy.textContent = "已复制 ✓";
-      $copy.classList.add("done");
-      setTimeout(function () { $copy.textContent = "复制验证码"; $copy.classList.remove("done"); }, 1500);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(lastCode).then(done, function () { fallbackCopy(lastCode, done); });
-    } else {
-      fallbackCopy(lastCode, done);
-    }
-  });
-
-  function fallbackCopy(text, done) {
-    var ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.cssText = "position:fixed;opacity:0;top:0;left:0";
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand("copy"); done(); } catch (e) {}
-    document.body.removeChild(ta);
-  }
-
-  /* 每 250ms 刷新一次：倒计时条平滑，验证码跨 30 秒边界时自动更新 */
-  setInterval(render, 250);
-  render();
-
-  /* 视频加载失败时给出明显提示 */
+  /* 视频加载失败提示 */
   var vd = document.getElementById("vd");
   if (vd) {
     vd.addEventListener("error", function () {
